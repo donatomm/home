@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dark Landing — Style Clone</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --accent:      #EC6408;
+      --accent-dark: #E8521A;
+      --accent-glow: rgba(236,100,8,0.12);
+      --black:       #000000;
+      --dark:        #1C1C1C;
+      --card-dark:   #2C2C2C;
+      --card-warm:   #443B3B;
+      --white:       #FFFFFF;
+      --text-main:   #333333;
+      --text-light:  #A8A49E;
+      --text-muted:  #7A7A7A;
+      --r-sm: 6px; --r-md: 12px; --r-lg: 24px; --r-pill: 50px;
+      --max-w: 900px;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: -apple-system,"system-ui","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif; font-size:16px; line-height:1.6; color:var(--text-main); background:var(--black); }
+    h1{font-size:clamp(40px,8vw,74px);font-weight:800;line-height:1.05;}
+    h2{font-size:clamp(28px,5vw,48px);font-weight:800;line-height:1.1;}
+    h3{font-size:clamp(20px,3vw,28px);font-weight:700;line-height:1.2;}
+    h4{font-size:20px;font-weight:700;}
+    p{line-height:1.7;}
+    .text-accent{color:var(--accent);}.text-white{color:var(--white);}.text-center{text-align:center;}
+    .eyebrow{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:12px;}
+    .container{width:100%;max-width:var(--max-w);margin:0 auto;padding:0 24px;}
+    .section{padding:80px 0;}
+    .section--dark{background:var(--black);color:var(--white);}
+    .section--gray{background:var(--dark);color:var(--white);}
+    .section--light{background:#F9F9F9;color:var(--text-main);}
+    .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+    .grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px;}
+    @media(max-width:760px){.grid-2,.grid-3{grid-template-columns:1fr;}}
+    .flex{display:flex;}.flex-center{display:flex;align-items:center;justify-content:center;}.flex-wrap{flex-wrap:wrap;}
+    .gap-sm{gap:8px;}.gap-md{gap:16px;}.gap-lg{gap:32px;}.w-full{width:100%;}
+    .mt-sm{margin-top:12px;}.mt-md{margin-top:24px;}.mt-lg{margin-top:48px;}
+    .mb-sm{margin-bottom:12px;}.mb-md{margin-bottom:24px;}.mb-lg{margin-bottom:48px;}
+
+    /* NAV */
+    .nav{position:fixed;top:0;left:0;right:0;z-index:100;background:var(--black);padding:20px 0;border-bottom:1px solid rgba(255,255,255,.06);}
+    .nav__inner{display:flex;align-items:center;justify-content:space-between;max-width:var(--max-w);margin:0 auto;padding:0 24px;}
+    .nav__logo{font-size:15px;font-weight:600;color:var(--white);text-decoration:none;}
+    .nav__logo span{color:var(--accent);}
+    .nav__links{display:flex;align-items:center;gap:28px;list-style:none;}
+    .nav__links a{font-size:15px;color:var(--accent);text-decoration:none;transition:opacity .2s;}
+    .nav__links a:hover{opacity:.7;}
+
+    /* BUTTONS */
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-size:16px;font-weight:600;font-family:inherit;text-decoration:none;border:none;cursor:pointer;border-radius:var(--r-pill);padding:16px 28px;transition:background .2s,transform .15s;}
+    .btn--primary{background:var(--accent);color:var(--white);}
+    .btn--primary:hover{background:var(--accent-dark);transform:translateY(-1px);}
+    .btn--secondary{background:#2C2C2C;color:var(--white);}
+    .btn--secondary:hover{background:#3a3a3a;transform:translateY(-1px);}
+    .btn--ghost{background:transparent;color:var(--accent);border:1.5px solid var(--accent);}
+    .btn--ghost:hover{background:var(--accent-glow);}
+    .btn--sm{font-size:14px;padding:12px 20px;}
+    .btn--lg{font-size:18px;padding:18px 36px;}
+    .btn--nav{background:var(--accent);color:var(--white);border-radius:100px;padding:14px 20px;font-size:14px;font-weight:600;line-height:1.2;text-align:center;}
+
+    /* STATS PILL */
+    .stats-pill{display:inline-flex;align-items:center;gap:24px;border:1.5px solid rgba(255,255,255,.22);border-radius:var(--r-pill);padding:14px 28px;color:var(--white);font-size:15px;}
+    .stats-pill__item{display:flex;align-items:center;gap:8px;}
+    .stats-pill__sep{width:1px;height:20px;background:rgba(255,255,255,.18);}
+
+    /* CARDS */
+    .card{background:var(--card-dark);border-radius:var(--r-lg);padding:28px;color:var(--white);}
+    .card--white{background:var(--white);border-radius:var(--r-lg);padding:28px 32px;color:var(--text-main);box-shadow:0 10px 20px rgba(0,0,0,.19),0 6px 6px rgba(0,0,0,.23);}
+    .card--pricing{background:var(--card-warm);border-radius:var(--r-lg);overflow:hidden;color:var(--white);}
+    .feature-card{background:var(--card-dark);border-radius:20px;padding:24px;color:var(--white);}
+    .feature-card__icon{width:42px;height:42px;background:var(--accent-glow);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--accent);font-size:18px;margin-bottom:14px;}
+    .feature-card__title{font-size:20px;font-weight:700;margin-bottom:8px;}
+    .feature-card__text{font-size:15px;color:var(--text-light);line-height:1.6;}
+
+    /* ACCORDION */
+    .accordion{display:flex;flex-direction:column;gap:4px;}
+    .accordion__item{background:var(--black);border:1px solid rgba(255,255,255,.1);border-radius:var(--r-sm);overflow:hidden;}
+    .accordion__header{display:flex;align-items:center;gap:14px;padding:16px 20px;cursor:pointer;font-size:14px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--accent);user-select:none;transition:background .2s;}
+    .accordion__header:hover{background:rgba(236,100,8,.06);}
+    .accordion__icon{font-size:20px;font-weight:300;}
+    .accordion__body{padding:16px 20px 24px;background:var(--white);color:var(--text-main);font-size:15px;}
+    .accordion__list{list-style:disc;padding-left:20px;display:flex;flex-direction:column;gap:8px;}
+
+    /* PRICING */
+    .price-header{padding:40px 30px 25px;text-align:center;}
+    .price-body{padding:25px 30px;border-top:1px solid rgba(255,255,255,.12);text-align:center;}
+    .price-display{display:flex;align-items:baseline;justify-content:center;gap:4px;}
+    .price-old{font-size:20px;text-decoration:line-through;color:var(--text-muted);margin-right:8px;}
+    .price-amount{font-size:72px;font-weight:800;color:var(--white);line-height:1;}
+    .price-currency{font-size:28px;color:var(--white);}
+    .price-features{list-style:none;padding:0 30px;}
+    .price-features li{display:flex;align-items:flex-start;gap:12px;padding:16px 0;border-bottom:1px solid rgba(255,255,255,.1);font-size:15px;color:var(--white);}
+    .price-features li span{color:var(--accent);flex-shrink:0;}
+    .price-footer{padding:25px 30px;text-align:center;}
+
+    /* TESTIMONIAL */
+    .testimonial{background:var(--white);border-radius:var(--r-md);padding:28px;color:var(--text-main);box-shadow:0 4px 16px rgba(0,0,0,.08);}
+    .testimonial__quote{font-size:15px;line-height:1.7;margin-bottom:20px;}
+    .testimonial__name{font-weight:700;font-size:15px;}
+    .testimonial__role{font-size:13px;color:var(--text-muted);margin-top:2px;}
+
+    /* FAQ */
+    .faq{display:flex;flex-direction:column;}
+    .faq__item{border-bottom:1px solid rgba(255,255,255,.1);}
+    .faq__q{width:100%;background:none;border:none;padding:18px 0;display:flex;justify-content:space-between;align-items:center;cursor:pointer;font-size:16px;font-weight:600;color:var(--white);text-align:left;gap:16px;font-family:inherit;}
+    .faq__q:hover{color:var(--accent);}
+    .faq__a{font-size:15px;color:var(--text-light);line-height:1.7;padding-bottom:18px;display:none;}
+
+    /* FORM */
+    .form{display:flex;flex-direction:column;gap:16px;}
+    .form label{display:block;font-size:14px;font-weight:600;color:var(--white);margin-bottom:6px;}
+    .form input,.form textarea{width:100%;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.15);border-radius:var(--r-sm);padding:12px 16px;font-size:15px;color:var(--white);font-family:inherit;transition:border-color .2s;}
+    .form input::placeholder,.form textarea::placeholder{color:var(--text-muted);}
+    .form input:focus,.form textarea:focus{outline:none;border-color:var(--accent);}
+    .form textarea{min-height:120px;resize:vertical;}
+
+    /* COMPARISON */
+    .vs-table{display:grid;grid-template-columns:1fr auto 1fr;gap:16px;align-items:start;}
+    .vs-table__col{background:var(--card-dark);border-radius:var(--r-lg);padding:24px;}
+    .vs-table__col--pro{background:rgba(236,100,8,.1);border:1px solid var(--accent);}
+    .vs-table__vs{align-self:center;font-size:18px;font-weight:800;color:var(--text-muted);}
+    .vs-table h4{color:var(--white);margin-bottom:14px;}
+    .vs-table ul{list-style:none;display:flex;flex-direction:column;gap:10px;}
+    .vs-table li{font-size:14px;color:var(--text-light);padding-left:20px;position:relative;}
+    .vs-table li::before{content:"✕";position:absolute;left:0;color:var(--text-muted);}
+    .vs-table__col--pro li::before{content:"✓";color:var(--accent);}
+
+    /* MISC */
+    .progress{position:fixed;bottom:0;left:0;height:3px;background:var(--accent);z-index:999;width:0%;transition:width .1s;}
+    .badge{display:inline-block;background:var(--accent);color:var(--white);font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:4px 10px;border-radius:var(--r-sm);}
+  </style>
+</head>
+<body>
+
+<div class="progress" id="prog"></div>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav__inner">
+    <a href="#" class="nav__logo">My Brand <span>with Cool Tech</span></a>
+    <ul class="nav__links">
+      <li><a href="#features">Features</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+    </ul>
+    <a href="#pricing" class="btn btn--nav">Start now &rarr;</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="section section--dark" style="padding-top:140px;text-align:center;">
+  <div class="container">
+    <div class="flex flex-center mb-lg">
+      <div class="stats-pill">
+        <div class="stats-pill__item">&#9201; Duration: 8h+</div>
+        <div class="stats-pill__sep"></div>
+        <div class="stats-pill__item">&#127891; Lessons: 36+</div>
+        <div class="stats-pill__sep"></div>
+        <div class="stats-pill__item">&#128722; Members: 1500+</div>
+      </div>
+    </div>
+    <h1 class="text-white">Build your AI Agent<br><span class="text-accent">with Cool Tech</span></h1>
+    <p style="color:var(--text-light);font-size:18px;max-width:560px;margin:24px auto 40px;">The complete course to turn AI into your right hand. No coding required.</p>
+    <div class="flex flex-center flex-wrap gap-md">
+      <a href="#pricing" class="btn btn--primary btn--lg">Start now &rarr;</a>
+      <a href="#pricing" class="btn btn--secondary">Promo price &euro;89</a>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="section section--dark" id="features">
+  <div class="container">
+    <div class="text-center mb-lg">
+      <span class="eyebrow">Who is this for</span>
+      <h2 class="text-white">If you spend hours at a computer,<br>this is for you</h2>
+    </div>
+    <div class="grid-2">
+      <div class="feature-card">
+        <div class="feature-card__icon">&#9670;</div>
+        <p class="feature-card__title">Freelancers</p>
+        <p class="feature-card__text">Manage everything alone? You need an agent that works for you, always. Time is your most precious resource.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-card__icon">&#9670;</div>
+        <p class="feature-card__title">Managers</p>
+        <p class="feature-card__text">Reports, emails, meetings. Automate the repetitive parts and focus on what truly matters.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-card__icon">&#9670;</div>
+        <p class="feature-card__title">Entrepreneurs</p>
+        <p class="feature-card__text">Every hour lost on operational tasks is an hour away from strategy. Take back control.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-card__icon">&#9670;</div>
+        <p class="feature-card__title">Creators</p>
+        <p class="feature-card__text">You write, edit, organize content. AI does the grunt work; you think big.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPARISON -->
+<section class="section section--gray">
+  <div class="container">
+    <div class="text-center mb-lg">
+      <span class="eyebrow">Why upgrade</span>
+      <h2 class="text-white">Chatbot vs. Agent</h2>
+    </div>
+    <div class="vs-table">
+      <div class="vs-table__col">
+        <h4>Chatbot you use now</h4>
+        <ul>
+          <li>Copy-paste answers into docs</li>
+          <li>Start from scratch every chat</li>
+          <li>Doesn&rsquo;t know your files</li>
+          <li>Can&rsquo;t act on your computer</li>
+        </ul>
+      </div>
+      <div class="vs-table__vs">VS</div>
+      <div class="vs-table__col vs-table__col--pro">
+        <h4>AI Agent</h4>
+        <ul>
+          <li>Writes directly into your files</li>
+          <li>Remembers your preferences</li>
+          <li>Knows your full context</li>
+          <li>Runs multi-step tasks autonomously</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="section section--dark" id="pricing">
+  <div class="container">
+    <div class="text-center mb-lg">
+      <span class="eyebrow">Start now</span>
+      <h2 class="text-white">Access the course</h2>
+      <p style="color:var(--text-light);margin-top:12px;">Promo price for a limited time &mdash; over 1500 people have already joined.</p>
+    </div>
+    <div style="max-width:460px;margin:0 auto;position:relative;">
+      <span class="badge" style="position:absolute;top:20px;right:20px;z-index:1;">NEW</span>
+      <div class="card--pricing">
+        <div class="price-header">
+          <h3 class="text-white mb-sm">Launch Price</h3>
+          <p style="color:var(--text-light);font-size:15px;">Pay once. Immediate access. Updates included.</p>
+        </div>
+        <div class="price-body">
+          <div class="price-display">
+            <span class="price-old">149&euro;</span>
+            <span class="price-amount">89</span>
+            <span class="price-currency">&euro;</span>
+          </div>
+        </div>
+        <ul class="price-features">
+          <li><span>&#8857;</span> Immediate access to all lessons</li>
+          <li><span>&#8857;</span> No prerequisites (Mac, Windows, Linux)</li>
+          <li><span>&#8857;</span> Free updates included</li>
+          <li><span>&#8857;</span> Certificate of completion</li>
+          <li><span>&#8857;</span> 20+ downloadable resources</li>
+        </ul>
+        <div class="price-footer">
+          <a href="#" class="btn btn--primary w-full" style="font-size:16px;">Buy now &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="section section--gray">
+  <div class="container">
+    <div class="text-center mb-lg">
+      <span class="eyebrow">Testimonials</span>
+      <h2 class="text-white">What people say</h2>
+    </div>
+    <div class="grid-3">
+      <div class="testimonial">
+        <p class="testimonial__quote">"One of the most useful courses I&rsquo;ve done lately. No fluff, straight to building real things."</p>
+        <p class="testimonial__name">David C.</p>
+        <p class="testimonial__role">Entrepreneur</p>
+      </div>
+      <div class="testimonial">
+        <p class="testimonial__quote">"It completely changed how I work. I&rsquo;ve freed up an enormous amount of time."</p>
+        <p class="testimonial__name">Lorenzo N.</p>
+        <p class="testimonial__role">Hotel Entrepreneur</p>
+      </div>
+      <div class="testimonial">
+        <p class="testimonial__quote">"The best course I&rsquo;ve taken. Immediately applicable to my day-to-day."</p>
+        <p class="testimonial__name">Valentina F.</p>
+        <p class="testimonial__role">Consultant</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section section--dark">
+  <div class="container" style="max-width:680px;">
+    <div class="text-center mb-lg">
+      <span class="eyebrow">FAQ</span>
+      <h2 class="text-white">Frequently asked questions</h2>
+    </div>
+    <div class="faq">
+      <div class="faq__item">
+        <button class="faq__q" onclick="toggleFaq(this)">What level is this course? <span>+</span></button>
+        <p class="faq__a">Beginner to intermediate. No technical prerequisites needed.</p>
+      </div>
+      <div class="faq__item">
+        <button class="faq__q" onclick="toggleFaq(this)">Do I need to know how to code? <span>+</span></button>
+        <p class="faq__a">No. Designed for knowledge workers and creatives, not developers.</p>
+      </div>
+      <div class="faq__item">
+        <button class="faq__q" onclick="toggleFaq(this)">Is it live or recorded? <span>+</span></button>
+        <p class="faq__a">Fully recorded. Watch at your own pace, as many times as you like.</p>
+      </div>
+      <div class="faq__item">
+        <button class="faq__q" onclick="toggleFaq(this)">How can I pay? <span>+</span></button>
+        <p class="faq__a">Credit/debit card, PayPal, Google Pay, and bank transfer.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section section--gray">
+  <div class="container" style="max-width:600px;">
+    <div class="text-center mb-lg">
+      <span class="eyebrow">Contact</span>
+      <h2 class="text-white">Still have questions?</h2>
+    </div>
+    <form class="form" onsubmit="return false;">
+      <div><label>Name</label><input type="text" placeholder="Your name"></div>
+      <div><label>Email</label><input type="email" placeholder="your@email.com"></div>
+      <div><label>Message</label><textarea placeholder="Write your message here&hellip;"></textarea></div>
+      <a href="#" class="btn btn--primary">Send message &rarr;</a>
+    </form>
+  </div>
+</section>
+
+<script>
+  window.addEventListener('scroll', function() {
+    var s = window.scrollY, t = document.body.scrollHeight - window.innerHeight;
+    document.getElementById('prog').style.width = (s / t * 100) + '%';
+  });
+  function toggleFaq(btn) {
+    var a = btn.nextElementSibling, open = a.style.display === 'block';
+    a.style.display = open ? 'none' : 'block';
+    btn.querySelector('span').textContent = open ? '+' : '−';
+  }
+</script>
+</body>
+</html>
